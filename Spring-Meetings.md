@@ -1,2 +1,6 @@
 - 15 September 2025
+  - User story 7: Database mode
+  - User Story 8: Migration
 - 7 October 2025
+  - User Story 14 : Phát triển Resful API trong laravel
+  - User Story 15 : API Controller 
