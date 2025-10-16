@@ -33,7 +33,43 @@
 
   - Tạo, sửa đổi, xóa bảng hoặc cột dễ dàng
 
-  - Giúp đồng bộ database giữa nhiều môi trường (dev, test, production).
+  - Giúp đồng bộ database giữa nhiều môi trường (dev, test, production)
+
+Ví dụ: Tạo migration cho bảng users
+
+    php artisan make:migration create_users_table
+
+File migration (database/migrations/..._create_users_table.php):
+
+    <?php
+    
+        public function up(): void
+        {
+            Schema::create('users', function (Blueprint $table) {
+                $table->id();
+                $table->string('name');
+                $table->string('email')->unique();
+                $table->timestamp('email_verified_at')->nullable();
+                $table->string('password');
+                $table->rememberToken();
+                $table->timestamps();
+            });
+
+         }
+
+         public function down(): void
+         {
+             Schema::dropIfExists('users');
+             Schema::dropIfExists('password_reset_tokens');
+             Schema::dropIfExists('sessions');
+          }
+
+    ?>
+
+### Chạy migration
+
+    php artisan migrate
+        
 
 
   
