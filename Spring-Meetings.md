@@ -1,4 +1,4 @@
-- Spring Meeting 4 on 15 September 2025
+- Spring Meeting 4 on 16 September 2025
   - User story 7: Database mode
   - User Story 8: Migration
 - Spring Meeting 7 on 7 October 2025
