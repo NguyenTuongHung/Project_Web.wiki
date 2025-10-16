@@ -35,7 +35,7 @@
 
   - Giúp đồng bộ database giữa nhiều môi trường (dev, test, production)
 
-Ví dụ: Tạo migration cho bảng users
+### Ví dụ: Tạo migration cho bảng users
 
     php artisan make:migration create_users_table
 
