@@ -1,3 +1,5 @@
+# User Story 9: Eloquent ORM
+
 # Eloquent ORM (Dự án Nội Thất)
 
 ### Định nghĩa:
@@ -12,7 +14,7 @@
 
   - Cung cấp cú pháp rõ ràng để thao tác CRUD (Create, Read, Update, Delete)
 
-Ví dụ: Model User đại diện cho bảng users
+### Ví dụ: Model User đại diện cho bảng users
 
     <?php
 
@@ -29,6 +31,8 @@ Ví dụ: Model User đại diện cho bảng users
         $user = User::find(1);
 
     ?>
+
+# User Story 10: Middleware
 
 # Middleware
 
@@ -65,7 +69,37 @@ app/Http/Middleware/AdminMiddleware.php
 
     ?>
 
+# User Story 11: Authentication
+
 # Authentication
+
+### Định nghĩa:
+
+  - Authentication (Xác thực) là quá trình xác minh danh tính của người dùng khi họ truy cập hệ thống hoặc ứng dụng
+
+  - Nói cách khác: hệ thống muốn chắc chắn rằng người đăng nhập thật sự là người họ nói (ví dụ: đúng tài khoản và mật khẩu)
+
+### Dùng để: 
+
+  - Bảo mật thông tin người dùng
+
+     - Chỉ những người được phép mới truy cập dữ liệu nhạy cảm (ví dụ: thông tin đơn hàng, khách hàng).
+
+  - Phân quyền truy cập
+
+     - Kết hợp với Authorization để phân quyền: ai là admin, ai là nhân viên, ai là khách hàng.
+
+  - Ngăn chặn truy cập trái phép
+
+     - Tránh các hacker hoặc người dùng không xác thực thao tác trên hệ thống.
+
+  - Theo dõi hoạt động người dùng
+
+     - Khi biết chắc danh tính, hệ thống có thể ghi lại lịch sử hành động (ví dụ: ai thêm sản phẩm, sửa thông tin, xóa hóa đơn…)
+
+### Ví dụ
+
+
 
 
 
