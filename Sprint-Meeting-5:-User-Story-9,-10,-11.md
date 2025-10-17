@@ -99,17 +99,15 @@ app/Http/Middleware/AdminMiddleware.php
 
 ### Ví dụ:
 
-  - Admin: thêm/sửa/xóa sản phẩm nội thất, quản lý đơn hàng, xem báo cáo
+  - Route: 
 
-  - Customer: xem sản phẩm, đặt hàng, xem lịch sử đơn hàng của mình
-
-     <?php
+        <?php
 
           Route::middleware('auth:admin')->group(function () {
               Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
           });
 
-    ?>
+        ?>
 
 
   
