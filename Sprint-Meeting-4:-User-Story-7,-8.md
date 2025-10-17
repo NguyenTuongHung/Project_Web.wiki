@@ -1,4 +1,4 @@
-# User Story 7: Database
+# User Story 7: Database mode
 
 # Database
 
