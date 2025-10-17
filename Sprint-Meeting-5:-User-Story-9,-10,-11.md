@@ -103,6 +103,15 @@ app/Http/Middleware/AdminMiddleware.php
 
   - Customer: xem sản phẩm, đặt hàng, xem lịch sử đơn hàng của mình
 
+     <?php
+
+          Route::middleware('auth:admin')->group(function () {
+              Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+          });
+
+    ?>
+
+
   
 
 
