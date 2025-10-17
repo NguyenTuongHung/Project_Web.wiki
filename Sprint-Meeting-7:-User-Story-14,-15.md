@@ -86,7 +86,6 @@ app/Http/Controllers/Api/ProductController.php
 
       ?>
 
-### Demo:
 
 # User Story 15: API Controller
 
@@ -108,67 +107,65 @@ app/Http/Controllers/Api/OrderController.php
 
     <?php
 
-           <?php
+          namespace App\Http\Controllers\Api;
 
-namespace App\Http\Controllers\Api;
+          use App\Http\Controllers\Controller;
+          use App\Models\Order;
+          use Illuminate\Http\Request;
 
-use App\Http\Controllers\Controller;
-use App\Models\Order;
-use Illuminate\Http\Request;
+          class OrderController extends Controller
+          {
+                // Lấy danh sách đơn hàng
+                public function index()
+                {
+                    $orders = Order::with('customer', 'items.product')->get();
+                    return response()->json($orders, 200);
+                }
 
-class OrderController extends Controller
-{
-    // Lấy danh sách đơn hàng
-    public function index()
-    {
-        $orders = Order::with('customer', 'items.product')->get();
-        return response()->json($orders, 200);
-    }
+                // Tạo đơn hàng mới
+                public function store(Request $request)
+                {
+                     $validated = $request->validate([
+                     'customer_id' => 'required|exists:customers,id',
+                     'total'       => 'required|numeric|min:0',
+                     'payment_method' => 'required|string'
+                     ]);
 
-    // Tạo đơn hàng mới
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'customer_id' => 'required|exists:customers,id',
-            'total'       => 'required|numeric|min:0',
-            'payment_method' => 'required|string'
-        ]);
+                     $order = Order::create($validated);
+                     return response()->json([
+                     'message' => 'Đơn hàng được tạo thành công',
+                     'order' => $order
+                     ], 201);
+                 }
 
-        $order = Order::create($validated);
-        return response()->json([
-            'message' => 'Đơn hàng được tạo thành công',
-            'order' => $order
-        ], 201);
-    }
+                 // Hiển thị chi tiết đơn hàng
+                 public function show($id)
+                 {
+                      $order = Order::with('items.product')->find($id);
+                      if (!$order) {
+                          return response()->json(['message' => 'Đơn hàng không tồn tại'], 404);
+                      }
+                      return response()->json($order);
+                  }
 
-    // Hiển thị chi tiết đơn hàng
-    public function show($id)
-    {
-        $order = Order::with('items.product')->find($id);
-        if (!$order) {
-            return response()->json(['message' => 'Đơn hàng không tồn tại'], 404);
-        }
-        return response()->json($order);
-    }
+                  // Cập nhật trạng thái đơn hàng
+                  public function update(Request $request, $id)
+                  {
+                       $order = Order::findOrFail($id);
+                       $order->update(['status' => $request->status]);
+                       return response()->json(['message' => 'Cập nhật trạng thái đơn hàng thành công']);
+                  }
 
-    // Cập nhật trạng thái đơn hàng
-    public function update(Request $request, $id)
-    {
-        $order = Order::findOrFail($id);
-        $order->update(['status' => $request->status]);
-        return response()->json(['message' => 'Cập nhật trạng thái đơn hàng thành công']);
-    }
-
-    // Xóa đơn hàng
-    public function destroy($id)
-    {
-        Order::destroy($id);
-        return response()->json(['message' => 'Đơn hàng đã được xóa']);
-    }
-}
+                  // Xóa đơn hàng
+                  public function destroy($id)
+                  {
+                       Order::destroy($id);
+                       return response()->json(['message' => 'Đơn hàng đã được xóa']);
+                  }
+           }
 
 
-      ?>
+       ?>
 
 
 
