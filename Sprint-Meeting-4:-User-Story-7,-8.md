@@ -1,3 +1,5 @@
+# User Story 7: Database
+
 # Database
 
 ### Định nghĩa:
@@ -20,6 +22,8 @@
     DB_DATABASE=laravel
     DB_USERNAME=root
     DB_PASSWORD=
+
+# User Story 8: Migration
 
 # Migration
 
