@@ -97,7 +97,15 @@ app/Http/Middleware/AdminMiddleware.php
 
      - Khi biết chắc danh tính, hệ thống có thể ghi lại lịch sử hành động (ví dụ: ai thêm sản phẩm, sửa thông tin, xóa hóa đơn…)
 
-### Ví dụ
+### Ví dụ:
+
+  - Admin: thêm/sửa/xóa sản phẩm nội thất, quản lý đơn hàng, xem báo cáo
+
+  - Customer: xem sản phẩm, đặt hàng, xem lịch sử đơn hàng của mình
+
+  
+
+
 
 
 
