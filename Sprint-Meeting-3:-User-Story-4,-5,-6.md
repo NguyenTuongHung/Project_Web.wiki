@@ -1,7 +1,5 @@
 # User Story 4: Controller
 
-### Tất cả đoạn code dưới đây là ứng dụng vào bài 
-
 # Model View Controller
 
 ### Controller
