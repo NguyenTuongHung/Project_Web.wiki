@@ -1,14 +1,22 @@
-User Story 14 : Phát triển Resful API trong laravel 
-Miêu tả : RESTful API là một kiểu thiết kế API tuân theo nguyên tắc REST (Representational State Transfer).
-Sử dụng HTTP để giao tiếp giữa client và server.
-Mỗi URL đại diện cho một tài nguyên (resource).
-Dữ liệu thường được trả về ở dạng JSON.
+# User Story 14: Phát triển RESTful API trong Laravel
 
-Code : 
-Demo : 
+### Miêu tả:
 
-User Story 15 : API Controller 
-Miêu tả : Là một loại controller chuyên dùng để xử lí các yêu cầu từ API
-Nhận trách nhiệm request từ client , gọi đến model/service và trả về reponse dạng JSON phù hợp 
-Code : 
-Demo : 
+  - RESTful API là kiểu thiết kế API tuân theo nguyên tắc REST (Representational State Transfer), sử dụng HTTP làm giao thức giao tiếp giữa client và server
+
+  - Mỗi URL đại diện cho một resource (tài nguyên) và hỗ trợ các phương thức HTTP phổ biến như:
+
+       - GET – Lấy dữ liệu
+
+       - POST – Tạo mới dữ liệu
+
+       - PUT/PATCH – Cập nhật dữ liệu
+
+       - DELETE – Xóa dữ liệu
+
+  - Laravel hỗ trợ phát triển RESTful API mạnh mẽ thông qua Route Resource, Controller, và Response JSON, giúp hệ thống NoiThatXanh dễ dàng mở rộng và tích hợp với frontend (React, Vue, v.v)
+
+
+
+
+
