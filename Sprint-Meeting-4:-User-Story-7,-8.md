@@ -14,7 +14,7 @@
 
   - Truy xuất, cập nhật, xóa dữ liệu một cách có tổ chức
 
-### Ví Dụ: File cấu hình kết nối CSDL:config/database.php (code lấy ra từ my project: 🏠 Nội Thất Xanh)
+### Ví Dụ: File cấu hình kết nối CSDL:config/database.php
 
     DB_CONNECTION=mysql
     DB_HOST=127.0.0.1
@@ -39,7 +39,7 @@
 
   - Giúp đồng bộ database giữa nhiều môi trường (dev, test, production)
 
-### Ví dụ: Tạo migration cho bảng users (code lấy ra từ my project: 🏠 Nội Thất Xanh)
+### Ví dụ: Tạo migration cho bảng users 
 
     php artisan make:migration create_users_table
 
