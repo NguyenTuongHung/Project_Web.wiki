@@ -1,3 +1,5 @@
+# User Story 4: Controller
+
 # Model View Controller
 
 ### Controller
@@ -25,6 +27,8 @@ Display all products
 
     ?>
 
+# User Story 5: View
+
 # View
 
     php artisan make:View Product
@@ -45,6 +49,8 @@ Simple html
         </tbody>
 
     ?>
+
+# User Story 6: Route
 
 # Route
 
