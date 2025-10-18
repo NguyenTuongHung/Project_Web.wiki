@@ -1,4 +1,4 @@
-# User Story 13: Blade Template
+# User Story 12, 13: Blade Template
 
 # Blade Template
 
