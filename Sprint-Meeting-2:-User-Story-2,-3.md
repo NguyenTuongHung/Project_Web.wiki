@@ -2,7 +2,7 @@
 
 # Create My Project Web: 🏠 Nội Thất Xanh
  
-    composer create-project --prefer-dist laravel/laravel Project_Web
+    composer create-project --prefer-dist laravel/laravel greenFurniture
 
 # Run Project
 
@@ -18,31 +18,21 @@ app/Models/Product.php
       
         namespace App\Models;
 
-        use Illuminate\Database\Eloquent\Factories\HasFactory;
         use Illuminate\Database\Eloquent\Model;
+        use Illuminate\Database\Eloquent\Factories\HasFactory;
+        use Illuminate\Notifications\Notifiable;
 
         class Product extends Model
         {
-            use HasFactory;
+             use HasFactory, Notifiable;
 
-            protected $fillable = [
-                'name',
-                'desc',
-                'img',
+             protected $fillable = [
+                'productName',
+                'productCode',
+                'productBrand',
                 'price',
-                'sale_price',
-                'is_sale',
+                'category',
             ];
-
-            protected $casts = [
-                 'is_sale' => 'boolean',
-            ];
-
-            // Helper: Giá hiển thị (ưu tiên giá khuyến mãi nếu có)
-            public function getDisplayPriceAttribute()
-            {
-                 return $this->is_sale && $this->sale_price ? $this->sale_price : $this->price;
-            }
         }
 
     ?>
@@ -55,16 +45,16 @@ app/Models/Product.php
 
     <?php
       
-        public function up(): void {
+        public function up(): void
+        {
             Schema::create('products', function (Blueprint $table) {
-                $table->id();
-                $table->string('name');
-                $table->text('desc')->nullable();
-                $table->string('img')->nullable();
-                $table->integer('price')->default(0);
-                $table->integer('sale_price')->nullable();
-                $table->boolean('is_sale')->default(false);
-                $table->timestamps();
+            $table->id();
+            $table->timestamps();
+            $table->string('productName');
+            $table->string('productCode');
+            $table->string('productBrand');
+            $table->decimal('price', 10, 2);
+            $table->string('category');
             });
         }
 
@@ -74,7 +64,8 @@ app/Models/Product.php
 
     <?php
       
-        public function down(): void {
+        public function down(): void
+        {
             Schema::dropIfExists('products');
         }
 
@@ -84,6 +75,8 @@ app/Models/Product.php
 
 Update DatabaseSeeder.php
 
+Mở file database/seeders/DatabaseSeeder.php và thêm:
+
     <?php
       
         use Illuminate\Database\Seeder;
@@ -92,10 +85,20 @@ Update DatabaseSeeder.php
         {
              public function run(): void
              {
-                 $this->call([
-                     ProductSeeder::class,
-                     // ReviewSeeder::class, <-- xóa/comment
-                     // BlogSeeder::class,   <-- xóa/comment
+                 Product::create([
+                     'productName' => 'Sofa Da Cao Cấp',
+                     'productCode' => 'SD001',
+                     'productBrand' => 'GreenFurniture',
+                     'price' => 12000000,
+                     'category' => 'Sofa',
+                 ]);
+
+                 Product::create([
+                 'productName' => 'Bàn Ăn Gỗ Tự Nhiên',
+                 'productCode' => 'BA002',
+                 'productBrand' => 'EcoHome',
+                 'price' => 8000000,
+                 'category' => 'Bàn Ăn',
                  ]);
              }
         }
