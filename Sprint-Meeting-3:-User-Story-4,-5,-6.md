@@ -115,7 +115,7 @@ Sau bước này, khi truy cập http://localhost:8000/product, bạn sẽ thấ
 
 # Output
 
-<img width="1914" height="457" alt="image" src="https://github.com/user-attachments/assets/b7cd70d2-8032-4a73-a4ac-a6da3c00508a" />
+<img width="3000" height="457" alt="image" src="https://github.com/user-attachments/assets/b7cd70d2-8032-4a73-a4ac-a6da3c00508a" />
 
 
 
