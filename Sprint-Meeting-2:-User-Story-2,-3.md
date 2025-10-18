@@ -94,11 +94,11 @@ Mở file database/seeders/DatabaseSeeder.php và thêm:
                  ]);
 
                  Product::create([
-                 'productName' => 'Bàn Ăn Gỗ Tự Nhiên',
-                 'productCode' => 'BA002',
-                 'productBrand' => 'EcoHome',
-                 'price' => 8000000,
-                 'category' => 'Bàn Ăn',
+                     'productName' => 'Bàn Ăn Gỗ Tự Nhiên',
+                     'productCode' => 'BA002',
+                     'productBrand' => 'EcoHome',
+                     'price' => 8000000,
+                     'category' => 'Bàn Ăn',
                  ]);
              }
         }
