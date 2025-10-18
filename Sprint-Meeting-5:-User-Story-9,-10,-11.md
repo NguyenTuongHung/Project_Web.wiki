@@ -69,45 +69,7 @@ app/Http/Middleware/AdminMiddleware.php
 
     ?>
 
-# User Story 11: Authentication
 
-# Authentication
-
-### Định nghĩa:
-
-  - Authentication (Xác thực) là quá trình xác minh danh tính của người dùng khi họ truy cập hệ thống hoặc ứng dụng
-
-  - Nói cách khác: hệ thống muốn chắc chắn rằng người đăng nhập thật sự là người họ nói (ví dụ: đúng tài khoản và mật khẩu)
-
-### Dùng để: 
-
-  - Bảo mật thông tin người dùng
-
-     - Chỉ những người được phép mới truy cập dữ liệu nhạy cảm (ví dụ: thông tin đơn hàng, khách hàng).
-
-  - Phân quyền truy cập
-
-     - Kết hợp với Authorization để phân quyền: ai là admin, ai là nhân viên, ai là khách hàng.
-
-  - Ngăn chặn truy cập trái phép
-
-     - Tránh các hacker hoặc người dùng không xác thực thao tác trên hệ thống.
-
-  - Theo dõi hoạt động người dùng
-
-     - Khi biết chắc danh tính, hệ thống có thể ghi lại lịch sử hành động (ví dụ: ai thêm sản phẩm, sửa thông tin, xóa hóa đơn…)
-
-### Ví dụ:
-
-  - Route: 
-
-        <?php
-
-          Route::middleware('auth:admin')->group(function () {
-              Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
-          });
-
-        ?>
 
 
   
